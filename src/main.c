@@ -1,14 +1,20 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "metric.h"
 
 
 int main(void) {
-    Metric metrics[3] = {
-        {"CPU", 0.0, 80.0},
-        {"RAM", 0.0, 80.0},
-        {"DISK", 0.0, 90.0}
-    };
-    int metricsLen = sizeof(metrics) / sizeof(metrics[0]);
+    int metricsLen = 3;
+    Metric *metrics = maloc(metricsLen * sizeof(Metric));
+
+    if (metrics == NULL) {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    metrics[0] = (Metric){"CPU", 0.0, 80.0};
+    metrics[1] = (Metric){"RAM", 0.0, 80.0};
+    metrics[2] = (Metric){"DISK", 0.0, 90.0};
 
     for (int i = 0; i < metricsLen; i++) {
         printf("Enter value(0-100): ");
@@ -17,11 +23,13 @@ int main(void) {
 
         if (result != 1) {
             printf("Invalid input\n");
+            free(metrics);
             return 1;
         }
 
         if (metrics[i].value < 0 || metrics[i].value > 100) {
             printf("Invalid input (0-100)");
+            free(metrics);
             return 1;
         }
 
@@ -38,4 +46,6 @@ int main(void) {
         }
         printf("\n");
     }
+    free(metrics);
+    return 0;
 }  
