@@ -5,9 +5,10 @@
 
 int main(void) {
     int metricsLen = 3;
-    Metric *metrics = maloc(metricsLen * sizeof(Metric));
-
-    if (metrics == NULL) {
+    Metric *metrics = NULL;
+    int res = allocateMetrics(&metrics, metricsLen);
+    
+    if (res == 0) {
         printf("Memory allocation failed");
         return 1;
     }
@@ -16,6 +17,18 @@ int main(void) {
     metrics[1] = (Metric){"RAM", 0.0, 80.0};
     metrics[2] = (Metric){"DISK", 0.0, 90.0};
 
+    Metric *temp = realloc(metrics, 4 * sizeof(Metric));
+
+    if (temp == NULL) {
+        releaseMetrics(&metrics);
+        return 1;
+    }
+
+    metricsLen = 4;
+    metrics = temp;
+    
+    metrics[3] = (Metric){"NET", 0.0, 80.0};
+
     for (int i = 0; i < metricsLen; i++) {
         printf("Enter value(0-100): ");
 
@@ -23,13 +36,13 @@ int main(void) {
 
         if (result != 1) {
             printf("Invalid input\n");
-            free(metrics);
+            releaseMetrics(&metrics);
             return 1;
         }
 
         if (metrics[i].value < 0 || metrics[i].value > 100) {
             printf("Invalid input (0-100)");
-            free(metrics);
+            releaseMetrics(&metrics);
             return 1;
         }
 
@@ -46,6 +59,6 @@ int main(void) {
         }
         printf("\n");
     }
-    free(metrics);
+    releaseMetrics(&metrics);
     return 0;
 }  

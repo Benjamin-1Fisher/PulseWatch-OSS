@@ -6,7 +6,7 @@ typedef struct Metric {
     char name[16];
     double value;
     double threshold;
-}Metric;
+} Metric;
 
 
 typedef enum {
@@ -16,4 +16,7 @@ typedef enum {
 
 Status getStatus(const Metric *m);
 
+void releaseMetrics(Metric **out);
+
+int allocateMetrics(Metric **out, int count);
 #endif
