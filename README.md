@@ -1,18 +1,100 @@
 # PulseWatch
 
-פרויקט לימודי בשפת C לניטור מערכת בלינוקס. זו תבנית חדשה להתחלה, לא שחזור של קוד קודם. אין עדיין קריאת נתוני מערכת או מימוש של התרגיל.
+PulseWatch reads physical memory from the operating system and displays it in a local browser dashboard served by the same executable.
 
-## התחלה
+## Downloads
 
-ערוך את `main.c`. המשימה הראשונה: בחר איך לייצג מדד וסף, ובדוק את המדידות המדומות 74 ו־81 מול סף 80. הגדר לעצמך מה קורה כשהערך שווה לסף.
+Sign in to GitHub with access to this private repository. Choose the build for your processor.
 
-## הידור בטרמינל של לינוקס עם GCC
+| Platform | Download | Test status |
+| --- | --- | --- |
+| Windows x64 | **[Download Windows EXE](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-Windows-x64.exe)** | Tested on Windows x64 · unsigned |
+| macOS Apple Silicon | [Download Mac app (ARM64 ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-aarch64-macos.zip) | Experimental · no native test or notarization |
+| macOS Intel | [Download Mac app (x64 ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-macos.zip) | Experimental · no native test or notarization |
+| Linux x64 | [Download Linux executable (ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip) | Experimental · no native test |
 
-מתיקיית `PulseWatch`:
+[SHA-256 checksums](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/blob/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/SHA256SUMS) · [Browse all files](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/tree/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads) · [Original C coursework](original/)
 
-```bash
-gcc -std=c17 -Wall -Wextra -Wpedantic main.c -o pulsewatch
-./pulsewatch
+The downloads and checksums refer to the same build snapshot. If a download does not start, open **Browse all files**, select the file and click **Download raw file**.
+
+## Project overview
+
+The C core samples RAM once per second while the dashboard is active. The interface shows the last 60 samples and highlights threshold crossings. The macOS and Linux packages were cross-compiled on Windows using Zig 0.14.1 and checked for archive integrity and CPU architecture.
+
+## Installation and usage
+
+Double-click the Windows executable. It opens your default browser. No Python, compiler, installation or administrator account is required for normal use. This build is unsigned. Respect SmartScreen warnings and use the source build instructions below if the downloaded file is blocked.
+
+## Features
+
+- View used, available and total memory in GiB, utilization, sample time, OS, data source and uptime.
+- Inspect the last 60 samples with rolling minimum, mean and maximum. The graph scales vertically to the readings.
+- Set the alert threshold to 0% to test the amber warning, then restore 80%. Equality triggers an alert.
+- Pause, resume, switch between English and Hebrew, or select **Exit** to stop the local process immediately. Closing the tab alone leaves a 90-second inactivity timeout.
+
+## Screenshots
+
+Live Windows readings during a Chrome test. The Hebrew view shows a deliberate 0% threshold.
+
+![Windows memory overview](docs/windows.png)
+![Hebrew warning state](docs/hebrew.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  OS[Operating system] --> P[platform.c]
+  P --> M[memory.c]
+  M --> T[Original metric.c threshold]
+  T --> S[server.c on loopback]
+  S -->|JSON| UI[Embedded HTML and Canvas]
+  UI -->|Threshold and polling| S
 ```
 
-התבנית הנוכחית לא מדפיסה דבר עד שתוסיף קוד.
+## Technology stack and C programming concepts
+
+C11, OS APIs, TCP sockets, CMake, HTML, CSS and vanilla JavaScript. Python embeds the page at build time. Follow a request from `handle` to `collect`, then `percentage` and `getStatus`. A caller-owned struct carries byte counts. Validation before unsigned subtraction prevents underflow and rejects a zero denominator. The original enum expresses the threshold decision.
+
+## Supported platforms
+
+| Target | Data source | Validation |
+|---|---|---|
+| Windows x64 | GlobalMemoryStatusEx | Local build, integration and browser tests |
+| macOS arm64 and x86_64 | hw.memsize and Mach VM | Native testing pending. Available memory estimates free plus inactive pages |
+| Linux | /proc/meminfo | Native testing pending. WSL values describe its Linux environment |
+
+## Build instructions
+
+Install CMake 3.20+, Python 3 and a C compiler. Windows was built with MSYS2 UCRT64 GCC and Ninja on PATH. Use Xcode command line tools on macOS or GCC on Linux.
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Run `build/PulseWatch.exe`, open `build/PulseWatch.app` in Finder or launch `./build/PulseWatch` on Linux with xdg-open. Use `--headless` to print the session URL instead.
+
+## Testing
+
+CTest exercises the original allocation helpers, boundary cases, real measurements, rejection of invalid requests and shutdown. For browser regression tests install Python Playwright and Chrome, then run `python tests/browser.py build/PulseWatch.exe` from the repository root. It refreshes both screenshots.
+
+## Memory management
+
+The coursework demonstrates calloc, temporary-pointer realloc and free. The monitor uses fixed-size request and response buffers, closes accepted sockets and releases Mach host rights. Browser history is bounded. A Windows probe saw 94 handles throughout 3,001 requests and stable private bytes from request 500 onward. This is a smoke test, not a leak proof.
+
+## Security and privacy
+
+The server binds to 127.0.0.1 on an ephemeral port, checks the Host header and uses a random session path. Keep the URL private. There are no external page assets, telemetry, persistent measurement logs, startup entries or remote commands. Browser history may retain the local URL.
+
+## Known limitations and roadmap
+
+Background tabs can throttle polling. The chart uses sample order and excludes pauses. macOS estimates differ from Activity Monitor memory pressure. There is no Developer ID signature or notarization. Next steps include native Mac and Linux validation, signed distribution and evaluating CPU, disk and network counters.
+
+## CI and releases
+
+The workflow is gated by repository variable PULSEWATCH_CI set to enabled after billing review. It builds four targets, runs CTest and retains packages with checksums for one day. For a future release, run the tag workflow on a reviewed v-prefixed tag, verify each archive and platform signature, and attach verified assets to a private draft release. Nothing is published automatically.
+
+## Development and AI assistance
+
+Benjamin's original console exercise from [b6e083f](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/commit/b6e083ff1bd46c20d43ba2baea83dfff9951bdd4) is preserved under original/. The desktop extension, tests, packaging and documentation were developed with Codex assistance from that commit. The previous cloud archive was unavailable.
