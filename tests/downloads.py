@@ -1,24 +1,25 @@
 """Check public README links and release assets without GitHub credentials."""
 import hashlib
 import json
+import os
+import time
 import re
 import subprocess
 import zipfile
 from pathlib import Path
 
 repo = "Benjamin-1Fisher/PulseWatch-OSS"
-web = "https://github.com/" + repo
 out = Path("build/link-check")
 out.mkdir(parents=True, exist_ok=True)
 
 
 def fetch(url, target):
-    subprocess.run(["curl.exe" if __import__("os").name == "nt" else "curl",
+    subprocess.run(["curl.exe" if os.name == "nt" else "curl",
                     "-fsSL", "--retry", "2", "--connect-timeout", "10",
                     "--max-time", "60", url, "-o", str(target)], check=True)
 
 
-fetch(f"https://api.github.com/repos/{repo}/releases", out / "releases.json")
+fetch(f"https://api.github.com/repos/{repo}/releases?per_page=100&check={int(time.time())}", out / "releases.json")
 assets = {a["browser_download_url"]: a["digest"].split(":")[1]
           for release in json.loads((out / "releases.json").read_bytes())
           for a in release["assets"]}
@@ -34,7 +35,8 @@ for index, url in enumerate(sorted(links | set(assets))):
     fetch(url, target)
     data = target.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
-    assert digest == assets.get(url, hashes.get(name)), url
+    expected = assets[url] if "/releases/download/" in url else hashes[name]
+    assert digest == expected, url
     if name.endswith(".exe"):
         assert data.startswith(b"MZ")
     if name.endswith(".zip"):
