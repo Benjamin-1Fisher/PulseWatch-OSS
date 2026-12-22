@@ -50,9 +50,10 @@ jobs:
           case "$RUNNER_OS" in
             Windows) python -m zipfile -c "dist/$name.zip" build/PulseWatch.exe ;;
             macOS)
-              lipo -verify_arch arm64 x86_64 build/PulseWatch.app/Contents/MacOS/PulseWatch
+              lipo build/PulseWatch.app/Contents/MacOS/PulseWatch -verify_arch arm64 x86_64
               codesign --force --sign - build/PulseWatch.app
               codesign --verify --strict build/PulseWatch.app
+              build/PulseWatch.app/Contents/MacOS/PulseWatch --self-test
               ditto -c -k --keepParent build/PulseWatch.app "dist/$name.zip" ;;
             Linux) tar -czf "dist/$name.tar.gz" -C build PulseWatch ;;
           esac

@@ -20,10 +20,12 @@ if(WIN32)
   set(integration desktop.py)
 elseif(APPLE)
   enable_language(OBJC)
-  add_executable(PulseWatch MACOSX_BUNDLE src/mac.m src/platform.c)
+  add_executable(PulseWatch MACOSX_BUNDLE src/mac.m src/platform.c installer/PulseWatch.icns)
+  set_source_files_properties(installer/PulseWatch.icns PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
   target_compile_options(PulseWatch PRIVATE "$<$<COMPILE_LANGUAGE:OBJC>:-fobjc-arc>")
   target_link_libraries(PulseWatch PRIVATE "-framework Cocoa")
   set_target_properties(PulseWatch PROPERTIES
+    MACOSX_BUNDLE_ICON_FILE PulseWatch.icns
     MACOSX_BUNDLE_GUI_IDENTIFIER "com.benjamin1fisher.pulsewatch"
     MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
