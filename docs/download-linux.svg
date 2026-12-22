@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="64" viewBox="0 0 212 64">
+  <title>Linux · x64  ·  ZIP</title>
+  <rect x="2" y="2" width="208" height="60" rx="14" fill="#17283F" stroke="#38516C"/>
+  <g transform="translate(21 20)" color="#81F3D4"><path d="M12 2v14m-6-6 6 6 6-6M3 17v5h18v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g font-family="Arial, sans-serif" fill="#81F3D4">
+    <text x="60" y="30" font-size="17" font-weight="bold">Linux</text>
+    <text x="60" y="49" font-size="13" fill="#DEEAF8">x64  ·  ZIP</text>
+  </g>
+</svg>

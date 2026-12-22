@@ -4,14 +4,19 @@ PulseWatch reads physical memory from the operating system and displays it in a 
 
 ## Downloads
 
-Sign in to GitHub with access to this private repository. Choose the build for your processor.
+<p align="center">
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-Windows-x64.exe"><img src="docs/download-windows.svg" alt="Download Windows · x64  ·  EXE  ·  Portable" width="320"></a>
+</p>
+<p align="center">Tested on Windows x64. This unsigned build may trigger SmartScreen.</p>
 
-| Platform | Download | Test status |
-| --- | --- | --- |
-| Windows x64 | **[Download Windows EXE](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-Windows-x64.exe)** | Tested on Windows x64 · unsigned |
-| macOS Apple Silicon | [Download Mac app (ARM64 ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-aarch64-macos.zip) | Experimental · no native test or notarization |
-| macOS Intel | [Download Mac app (x64 ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-macos.zip) | Experimental · no native test or notarization |
-| Linux x64 | [Download Linux executable (ZIP)](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip) | Experimental · no native test |
+<p align="center"><strong>Experimental builds</strong> · Native testing pending</p>
+<p align="center">
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-aarch64-macos.zip"><img src="docs/download-apple.svg" alt="Download macOS · Apple Silicon  ·  ZIP" width="212"></a>
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-macos.zip"><img src="docs/download-intel.svg" alt="Download macOS · Intel  ·  ZIP" width="212"></a>
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip"><img src="docs/download-linux.svg" alt="Download Linux · x64  ·  ZIP" width="212"></a>
+</p>
+
+Sign in with access to this private repository to download. The Mac apps are not notarized.
 
 [SHA-256 checksums](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/blob/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/SHA256SUMS) · [Browse all files](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/tree/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads) · [Original C coursework](original/)
 
