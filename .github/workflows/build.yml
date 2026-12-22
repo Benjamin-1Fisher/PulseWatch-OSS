@@ -1,0 +1,54 @@
+name: Build and package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, codex/pulsewatch-desktop]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: vars.PULSEWATCH_CI == 'enabled'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Configure with runner C toolchain
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Check memory safety on Linux
+        if: runner.os == 'Linux'
+        run: |
+          cmake -S . -B build-check -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie"
+          cmake --build build-check
+          ctest --test-dir build-check --output-on-failure
+      - name: Package
+        shell: bash
+        run: |
+          mkdir dist
+          name=PulseWatch-${{ runner.os }}-${{ runner.arch }}
+          case "$RUNNER_OS" in
+            Windows) python -m zipfile -c "dist/$name.zip" build/Release/PulseWatch.exe ;;
+            macOS) ditto -c -k --keepParent build/PulseWatch.app "dist/$name.zip" ;;
+            Linux) tar -czf "dist/$name.tar.gz" -C build PulseWatch ;;
+          esac
+          cd dist
+          python -c "import glob,hashlib; print(hashlib.sha256(open(glob.glob('PulseWatch-*')[0],'rb').read()).hexdigest(), '', glob.glob('PulseWatch-*')[0])" > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PulseWatch-${{ matrix.os }}-${{ runner.arch }}
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
