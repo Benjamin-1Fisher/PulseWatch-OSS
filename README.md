@@ -2,6 +2,10 @@
 
 **[Download PulseWatch for Windows x64](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/refs/heads/codex/pulsewatch-desktop/downloads/PulseWatch-Windows-x64.exe)** · [SHA-256](downloads/SHA256SUMS) · [Original C coursework](original/)
 
+Experimental cross-builds from Windows with Zig 0.14.1, checked for archive integrity and architecture only. No native runtime verification or notarization.
+
+[Apple Silicon](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/refs/heads/codex/pulsewatch-desktop/downloads/PulseWatch-aarch64-macos.zip) · [Intel Mac](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/refs/heads/codex/pulsewatch-desktop/downloads/PulseWatch-x86_64-macos.zip) · [Linux x64](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/refs/heads/codex/pulsewatch-desktop/downloads/PulseWatch-x86_64-linux-musl.zip)
+
 ## Project overview
 
 PulseWatch reads physical memory from the operating system and displays it in a browser dashboard served by the same executable. The Windows build was tested locally on x64. Sign in to GitHub with access to this private repository to download it.
