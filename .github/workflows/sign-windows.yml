@@ -48,7 +48,7 @@ jobs:
               $signature.SignerCertificate.Subject -notmatch '(^|, )O="?SignPath Foundation"?(,|$)') { throw 'Unexpected signature' }
           if ($exe.VersionInfo.ProductName -ne 'PulseWatch' -or
               $exe.VersionInfo.ProductVersion -ne (Get-Item build/PulseWatch.exe).VersionInfo.ProductVersion) { throw 'Product mismatch' }
-          python tests/integration.py $exe.FullName
+          python tests/desktop.py $exe.FullName
           if ($LASTEXITCODE) { exit 1 }
           "$((Get-FileHash $exe.FullName).Hash.ToLower())  PulseWatch.exe" | Set-Content signed/SHA256SUMS -Encoding ascii
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
