@@ -1,6 +1,19 @@
 # PulseWatch
 
-PulseWatch reads physical memory from the operating system and displays it in a local browser dashboard served by the same executable.
+**A live RAM monitor in C11** · Windows x64 · Experimental builds for macOS and Linux
+
+[Downloads](#downloads) · [Build from source](#build-instructions) · [Architecture](#architecture) · [Tests](#testing) · [MIT license](LICENSE)
+
+PulseWatch reads physical memory once per second and draws the last minute of usage in your browser. The executable serves the dashboard over a local socket and includes the web assets, so the monitor runs without a separate web server.
+
+![PulseWatch on Windows with a rolling memory chart and alert threshold](docs/windows.png)
+
+<details>
+<summary>Hebrew dashboard · Alert state at a 0% test threshold</summary>
+
+![Right-to-left layout showing a deliberate threshold warning](docs/hebrew.png)
+
+</details>
 
 ## Downloads
 
@@ -26,10 +39,6 @@ The Mac apps are not notarized.
 
 The installer includes the application, an icon, the MIT license and an uninstaller. The portable download runs without installation.
 
-## Project overview
-
-The C core samples RAM once per second while the dashboard is active. The interface shows the last 60 samples and highlights threshold crossings. The macOS and Linux packages were cross-compiled on Windows using Zig 0.14.1 and checked for archive integrity and CPU architecture.
-
 ## Installation and usage
 
 **Windows installer** · Open the setup file, choose English or Hebrew and follow the prompts. Launch PulseWatch from Start. Setup installs for the current user without administrator access. The desktop shortcut is optional. To uninstall, exit PulseWatch and open Windows Settings → Apps → Installed apps → PulseWatch → Uninstall.
@@ -42,13 +51,6 @@ The C core samples RAM once per second while the dashboard is active. The interf
 - Inspect the last 60 samples with rolling minimum, mean and maximum. The graph scales vertically to the readings.
 - Set the alert threshold to 0% to test the amber warning, then restore 80%. Equality triggers an alert.
 - Pause, resume, switch between English and Hebrew, or select **Exit** to stop the local process immediately. Closing the tab alone leaves a 90-second inactivity timeout.
-
-## Screenshots
-
-Live Windows readings during a Chrome test. The Hebrew view shows a deliberate 0% threshold.
-
-![Windows memory overview](docs/windows.png)
-![Hebrew warning state](docs/hebrew.png)
 
 ## Architecture
 
@@ -67,6 +69,8 @@ flowchart LR
 C11, OS APIs, TCP sockets, CMake, HTML, CSS and vanilla JavaScript. Python embeds the page at build time. Follow a request from `handle` to `collect`, then `percentage` and `getStatus`. A caller-owned struct carries byte counts. Validation before unsigned subtraction prevents underflow and rejects a zero denominator. The original enum expresses the threshold decision.
 
 ## Supported platforms
+
+The macOS and Linux packages were cross-compiled on Windows with Zig 0.14.1. Archive and CPU architecture checks passed. Native testing is pending.
 
 | Target | Data source | Validation |
 |---|---|---|
