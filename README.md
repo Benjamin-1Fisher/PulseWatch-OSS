@@ -5,9 +5,13 @@ PulseWatch reads physical memory from the operating system and displays it in a 
 ## Downloads
 
 <p align="center">
-  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-Windows-x64.exe"><img src="docs/download-windows.svg" alt="Download Windows · x64  ·  EXE  ·  Portable" width="320"></a>
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.0.0/PulseWatch-Windows-x64-Setup.exe"><img src="docs/download-windows.svg" alt="Download PulseWatch installer for Windows x64" width="320"></a>
 </p>
-<p align="center">Tested on Windows x64. This unsigned build may trigger SmartScreen.</p>
+<p align="center">
+  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-Windows-x64.exe">Portable EXE</a> · <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.0.0/PulseWatch-Windows-x64-Setup.exe.sha256">Installer SHA-256</a> · <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/tag/windows-v1.0.0">Release notes</a>
+</p>
+
+Both Windows downloads are unsigned. SmartScreen may display a warning. If Windows blocks the file, stop and see the [source build instructions](#build-instructions).
 
 <p align="center"><strong>Experimental builds</strong> · Native testing pending</p>
 <p align="center">
@@ -18,9 +22,9 @@ PulseWatch reads physical memory from the operating system and displays it in a 
 
 The Mac apps are not notarized.
 
-[SHA-256 checksums](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/blob/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/SHA256SUMS) · [Browse all files](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/tree/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads) · [Original C coursework](original/)
+[Portable and ZIP checksums](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/blob/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/SHA256SUMS) · [Browse portable builds](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/tree/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads) · [Original C coursework](original/)
 
-The downloads and checksums refer to the same build snapshot. If a download does not start, open **Browse all files**, select the file and click **Download raw file**.
+The installer includes the application, an icon, the MIT license and an uninstaller. The portable download runs without installation.
 
 ## Project overview
 
@@ -28,7 +32,9 @@ The C core samples RAM once per second while the dashboard is active. The interf
 
 ## Installation and usage
 
-Double-click the Windows executable. It opens your default browser. No Python, compiler, installation or administrator account is required for normal use. This build is unsigned. Respect SmartScreen warnings and use the source build instructions below if the downloaded file is blocked.
+**Windows installer** · Open the setup file, choose English or Hebrew and follow the prompts. Launch PulseWatch from Start. Setup installs for the current user without administrator access. The desktop shortcut is optional. To uninstall, exit PulseWatch and open Windows Settings → Apps → Installed apps → PulseWatch → Uninstall.
+
+**Portable EXE** · Double-click the standalone executable. Both versions open the same dashboard in your default browser and require no Python or compiler at runtime.
 
 ## Features
 
@@ -80,6 +86,10 @@ ctest --test-dir build --output-on-failure
 
 Run `build/PulseWatch.exe`, open `build/PulseWatch.app` in Finder or launch `./build/PulseWatch` on Linux with xdg-open. Use `--headless` to print the session URL instead.
 
+### Build the Windows installer
+
+After building the Windows x64 executable in `build/`, run `ISCC.exe installer/PulseWatch.iss` from the repository root using Inno Setup 7 with Hebrew language support. The installer is written to `build/installer/`.
+
 ## Testing
 
 CTest exercises the original allocation helpers, boundary cases, real measurements, rejection of invalid requests and shutdown. For browser regression tests install Python Playwright and Chrome, then run `python tests/browser.py build/PulseWatch.exe` from the repository root. It refreshes both screenshots.
@@ -106,7 +116,7 @@ The workflow is gated by repository variable PULSEWATCH_CI set to enabled after 
 
 ## Code signing policy
 
-The Windows download is currently **unsigned**. PulseWatch is preparing to apply for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). No approval or signature is claimed.
+The Windows installer and portable executable are **unsigned**. PulseWatch has requested help applying for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). No approval or signature is claimed.
 
 - Author, reviewer of external contributions and release approver: [Benjamin-1Fisher](https://github.com/Benjamin-1Fisher).
 - Only reviewed source on main may enter the manual Windows signing workflow. Every request requires human approval. Verify the publisher, timestamp, version and tests before replacing a download.
