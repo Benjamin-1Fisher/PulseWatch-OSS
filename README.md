@@ -16,7 +16,7 @@ PulseWatch reads physical memory from the operating system and displays it in a 
   <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip"><img src="docs/download-linux.svg" alt="Download Linux · x64  ·  ZIP" width="212"></a>
 </p>
 
-Sign in with access to this private repository to download. The Mac apps are not notarized.
+The Mac apps are not notarized.
 
 [SHA-256 checksums](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/blob/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/SHA256SUMS) · [Browse all files](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/tree/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads) · [Original C coursework](original/)
 
@@ -98,7 +98,19 @@ Background tabs can throttle polling. The chart uses sample order and excludes p
 
 ## CI and releases
 
-The workflow is gated by repository variable PULSEWATCH_CI set to enabled after billing review. It builds four targets, runs CTest and retains packages with checksums for one day. For a future release, run the tag workflow on a reviewed v-prefixed tag, verify each archive and platform signature, and attach verified assets to a private draft release. Nothing is published automatically.
+The workflow is gated by repository variable PULSEWATCH_CI set to enabled after billing review. It builds four targets, runs CTest and retains packages with checksums for one day. For a future release, run the tag workflow on a reviewed v-prefixed tag, verify each archive and platform signature, and attach verified assets to a draft release. Nothing is published automatically.
+
+## License
+
+[MIT](LICENSE) · Copyright 2026 Benjamin Fisher.
+
+## Code signing policy
+
+The Windows download is currently **unsigned**. PulseWatch is preparing to apply for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). No approval or signature is claimed.
+
+- Author, reviewer of external contributions and release approver: [Benjamin-1Fisher](https://github.com/Benjamin-1Fisher).
+- Only reviewed source on main may enter the manual Windows signing workflow. Every request requires human approval. Verify the publisher, timestamp, version and tests before replacing a download.
+- PulseWatch does not send information to other networked systems. The dashboard communicates locally over loopback.
 
 ## Development and AI assistance
 
