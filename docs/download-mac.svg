@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76">
-  <title>Download for Mac · Apple Silicon  +  Intel  ·  ZIP</title>
+  <title>Download for Mac</title>
   <rect x="2" y="2" width="316" height="72" rx="14" fill="#A8C9FF" stroke="#83ABED"/>
   <g transform="translate(21 26)" color="#081E24"><path d="M12 1v15m-6-6 6 6 6-6M3 17v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g font-family="Arial, sans-serif" fill="#081E24">
     <text x="60" y="36" font-size="19" font-weight="bold">Download for Mac</text>
-    <text x="60" y="55" font-size="13" fill="#164942">Apple Silicon  +  Intel  ·  ZIP</text>
+    <text x="60" y="55" font-size="13" fill="#164942">Intel + Apple Silicon | macOS 12+</text>
   </g>
 </svg>

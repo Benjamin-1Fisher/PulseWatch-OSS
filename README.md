@@ -8,21 +8,32 @@ PulseWatch shows live RAM usage next to the Windows clock or in the Mac menu bar
 
 ## Downloads
 
-<p align="center">
-  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64-Setup.exe"><img src="docs/download-windows.svg" alt="Download PulseWatch installer for Windows x64" width="320"></a>
-  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip"><img src="docs/download-mac.svg" alt="Download PulseWatch for Mac, Intel and Apple Silicon" width="320"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64.exe">Portable EXE</a> · <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64.exe.sha256">Portable SHA-256</a> · <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64-Setup.exe.sha256">Installer SHA-256</a> · <a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/tag/windows-v1.1.0">Windows release notes</a>
-</p>
+### Mac
 
-Both Windows downloads are unsigned. SmartScreen may display a warning. If Windows blocks the file, stop and see the [source build instructions](#build-instructions).
+<a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip"><img src="docs/download-mac.svg" alt="Download PulseWatch for Mac (ZIP)" width="320"></a>
 
-**Mac** · [Universal ZIP](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip) · [SHA-256](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip.sha256) · [Release notes](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/tag/macos-v1.1.0)
+**macOS Monterey 12 or later.** The same download works on Intel Macs and Apple Silicon Macs.
 
-The Mac app has an ad hoc signature only, without Developer ID or notarization. Gatekeeper may block it. Respect system security prompts.
+[Direct ZIP download](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip) · [SHA-256](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/macos-v1.1.0/PulseWatch-macOS-universal.zip.sha256) · [Mac release notes](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/tag/macos-v1.1.0)
 
-**Linux** · [Download Linux x64 ZIP](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip) · [SHA-256 list](downloads/SHA256SUMS) · This experimental version uses a local browser dashboard.
+The app has an ad hoc signature. Gatekeeper may block it.
+
+### Windows
+
+<a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64-Setup.exe"><img src="docs/download-windows.svg" alt="Download the PulseWatch installer for Windows x64" width="320"></a>
+<a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64.exe"><img src="docs/download-windows-portable.svg" alt="Download PulseWatch Portable for Windows x64" width="320"></a>
+
+**Windows x64.** Use the installer for a Start menu shortcut, or open the portable EXE directly.
+
+[Direct installer download](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64-Setup.exe) · [Direct portable download](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64.exe) · [Installer SHA-256](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64-Setup.exe.sha256) · [Portable SHA-256](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/download/windows-v1.1.0/PulseWatch-Windows-x64.exe.sha256) · [Windows release notes](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/releases/tag/windows-v1.1.0)
+
+Both Windows downloads are unsigned. SmartScreen may show a warning. If Windows blocks the file, see the [source build instructions](#build-instructions).
+
+### Linux
+
+<a href="https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip"><img src="docs/download-linux.svg" alt="Download the PulseWatch ZIP for Linux x64" width="320"></a>
+
+[Direct ZIP download](https://github.com/Benjamin-1Fisher/PulseWatch-OSS/raw/fb0f076e4dafc82378bef0b71e65b217c4afd0f2/downloads/PulseWatch-x86_64-linux-musl.zip) · [SHA-256 list](downloads/SHA256SUMS) · This experimental version uses a local browser dashboard.
 
 ## Screenshots
 

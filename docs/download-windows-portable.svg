@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76">
+  <title>Download Portable EXE</title>
+  <rect x="2" y="2" width="316" height="72" rx="14" fill="#54E8C1" stroke="#32CBA8"/>
+  <g transform="translate(21 26)" color="#081E24"><path fill="currentColor" d="M0 0h11v11H0zm13 0h11v11H13zM0 13h11v11H0zm13 0h11v11H13z"/></g>
+  <g font-family="Arial, sans-serif" fill="#081E24">
+    <text x="60" y="36" font-size="19" font-weight="bold">Download Portable EXE</text>
+    <text x="60" y="55" font-size="13" fill="#164942">Windows x64 | No installation</text>
+  </g>
+</svg>
